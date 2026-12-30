@@ -128,3 +128,33 @@ export async function getPatients(fetchFn = fetch) {
 
     return patients;
 }
+
+export async function submitAssessment(
+    highRiskPatients,
+    feverPatients,
+    dataQualityIssues
+) {
+    const apiKey = process.env.API_KEY;
+    const url = "https://assessment.ksensetech.com/api/submit-assessment";
+
+    const payload = {
+        high_risk_patients: highRiskPatients,
+        fever_patients: feverPatients,
+        data_quality_issues: dataQualityIssues
+    };
+
+    const response = await fetch(url, {
+        method: "POST",
+        headers: {
+            "x-api-key": apiKey,
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify(payload)
+    });
+
+    if (!response.ok) {
+        throw new Error(`Assessment submission failed: ${response.status}`);
+    }
+
+    return await response.json();
+}
