@@ -1,18 +1,18 @@
-# Healthcare API Assessment
+# ksense-healthcare-api-assessment
 
-## Overview
+## overview
 
-This project is a Node.js command-line application that retrieves patient records from the Healthcare Assessment API, evaluates each patient's health risk, and identifies patients who meet specific assessment criteria.
+This is a Node.js CLI that retrieves patient records from the *test* Healthcare Assessment API, evaluates each patient's health risk, identifies patients who meet specific assessment criteria, and posts it back to another endpoint.
 
 The application calculates risk scores using blood pressure, temperature, and age. It also identifies patients with fever and records data quality issues.
 
-## Requirements
+## requirements
 
 - Node.js
 - npm
 - Healthcare Assessment API key
 
-## Setup
+## setup
 
 1. Clone the repository.
 2. Install dependencies:
@@ -29,7 +29,7 @@ The application calculates risk scores using blood pressure, temperature, and ag
 
 4. Make sure `.env` is included in `.gitignore` so your API key is not committed.
 
-## Running the Application
+## running the app
 
 Run the application using:
 
@@ -43,7 +43,7 @@ Run the automated tests using:
 npm test
 ```
 
-## Risk Assessment Logic
+## risk assessment logic
 
 Each patient receives a total risk score based on three factors:
 
@@ -63,7 +63,7 @@ When systolic and diastolic blood pressure fall into different categories, the h
 
 Invalid or missing values contribute zero risk points but are flagged as data quality issues.
 
-## Assessment Results
+## data grouping
 
 The application identifies three groups of patients:
 
@@ -71,7 +71,7 @@ The application identifies three groups of patients:
 - **Fever patients:** Temperature of 99.6°F or higher.
 - **Data quality issues:** Patients with missing or invalid blood pressure, temperature, or age values.
 
-## How This Was Verified
+## how it was tested
 
 Automated tests were written using Vitest.
 
@@ -94,6 +94,6 @@ Run the tests with:
 npm test
 ```
 
-## AI Usage
+## ai usage in this project
 
-I used ChatGPT to help me understand and troubleshoot problems with nvm, project structure, as well as to help write the unit and integration-style tests for this program. I used youtube tutorials and MDN, W3Schools, and other javascript documentation to get my Node.js and REST API knowledge back to a decent spot. ChatGPT also helped me cover my bases with all the data validation and sanitation, since I'm used to working in C#, and there's a lot of weird nuance things that happen with javascript casting and comparison operators. It also led me to use Vitest and wrote 99% this readme!
+I used ChatGPT to help me understand and troubleshoot problems with nvm, project structure, as well as to help write the unit and integration-style tests for this program. I used youtube tutorials and MDN, W3Schools, and other javascript documentation to get my Node.js and REST API knowledge back to a decent spot. ChatGPT also helped me cover my bases with all the data validation and sanitation, since I'm used to working in C#, and there's a lot of weird nuance things that happen with javascript casting and comparison operators. It also led me to use Vitest and wrote a majority of this readme!
